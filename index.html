@@ -41,10 +41,10 @@
           </svg>
         </button>
 
-        <button class="rail-btn" id="btn-pin-mode" title="โหมดหาพิกัด (Coordinate Picker — กด C)" aria-pressed="false">
+        <button class="rail-btn" id="btn-pin-mode" title="โหมดจัดตำแหน่งหมุด (ลากย้ายหมุด + บันทึก regions.js — กด E)" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
           </svg>
         </button>
       </div>
@@ -105,39 +105,80 @@
       <header class="map-header-hud">
         <div class="hud-crest-line">
           <span class="hud-diamond"></span>
-          <span class="hud-subtitle" id="hud-world-subtitle">THE REALMS OF</span>
+          <span class="hud-subtitle" id="hud-world-subtitle">CONTINENT · EAST OF HELLALISH REALM</span>
         </div>
-        <h1 class="hud-title" id="hud-world-title">AETHELGARD</h1>
+        <h1 class="hud-title" id="hud-world-title">HUMUKIND</h1>
+        <div class="hud-era" id="hud-world-era">ปี AGM ที่ 1411 · ผู้สร้าง DM นนท์</div>
       </header>
 
-      <!-- Coordinate Picker Banner (hidden unless active) -->
+      <!-- Top-Center Globe Switcher Pill -->
+      <div class="globe-switcher" id="globe-switcher" aria-label="Continent Switcher">
+        <button class="globe-info-btn" id="btn-continent-info" title="อ่านประวัติทวีปนี้">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 10v6M12 7h.01" stroke-linecap="round" />
+          </svg>
+          <span id="globe-switcher-name">ทวีปฮิวมูไคนด์</span>
+        </button>
+        <div class="globe-dots" id="globe-dots"></div>
+      </div>
+
+      <!-- Globe Rotation Left & Right Arrows -->
+      <button class="globe-arrow globe-arrow-left" id="btn-globe-prev" aria-label="หมุนลูกโลกไปทางซ้าย (ทวีปก่อนหน้า)">
+        <span class="globe-arrow-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </span>
+        <span class="globe-arrow-label">
+          <small>หมุนไปทางตะวันตก</small>
+          <strong id="globe-prev-name">AETHELGARD</strong>
+        </span>
+      </button>
+
+      <button class="globe-arrow globe-arrow-right" id="btn-globe-next" aria-label="หมุนลูกโลกไปทางขวา (ทวีปถัดไป)">
+        <span class="globe-arrow-label">
+          <small>หมุนไปทางตะวันออก</small>
+          <strong id="globe-next-name">AETHELGARD</strong>
+        </span>
+        <span class="globe-arrow-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </span>
+      </button>
+
+      <!-- Pin Editor Mode Banner (hidden unless active) -->
       <div class="coord-banner" id="coord-banner" hidden>
         <span class="coord-dot"></span>
-        <span>โหมดหาพิกัดเปิดอยู่ — คลิกบนแผนที่เพื่อคัดลอกค่า <code>x, y</code> ไปใส่ใน <code>data/regions.js</code></span>
+        <span id="coord-hint">โหมดจัดตำแหน่ง: ลากหมุดประเทศหรือสถานที่ย่อยเพื่อย้ายตำแหน่ง</span>
         <span class="coord-live" id="coord-live">x: 50.0, y: 50.0</span>
+        <button class="coord-save" id="btn-export-regions" title="ดาวน์โหลดไฟล์ regions.js ไปทับของเดิมในโฟลเดอร์ data/">บันทึก regions.js</button>
+        <button class="coord-reset" id="btn-reset-positions" title="คืนค่าตำแหน่งเดิมทั้งหมด">รีเซ็ต</button>
         <button class="coord-exit" id="btn-exit-pin-mode">ปิด</button>
       </div>
 
-      <!-- Transformed Map Canvas -->
-      <div class="map-stage" id="map-stage">
-        <img
-          src="assets/world-map.png"
-          alt="Interactive Fantasy World Map"
-          class="map-image"
-          id="map-image"
-          draggable="false"
-        />
+      <!-- 3D Globe Rotation Wrapper -->
+      <div class="globe-rotor" id="globe-rotor">
+        <!-- Transformed Map Canvas (image & clouds only) -->
+        <div class="map-stage" id="map-stage">
+          <img
+            src="assets/humukind-map.jpg"
+            alt="Interactive Fantasy World Map"
+            class="map-image"
+            id="map-image"
+            draggable="false"
+          />
 
-        <!-- Subtle Ambient Fog / Cloud Drift Layer -->
-        <div class="map-clouds" aria-hidden="true">
-          <div class="cloud-layer cloud-layer-1"></div>
-          <div class="cloud-layer cloud-layer-2"></div>
+          <!-- Subtle Ambient Fog / Cloud Drift Layer -->
+          <div class="map-clouds" aria-hidden="true">
+            <div class="cloud-layer cloud-layer-1"></div>
+            <div class="cloud-layer cloud-layer-2"></div>
+          </div>
         </div>
 
-        <!-- SVG Layer for subtle connecting lines to active sub-locations -->
-        <svg class="map-connections" id="map-connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-
-        <!-- Dynamic Markers Layer -->
+        <!-- Crisp 1:1 Screen-Space Overlay for Lines & Markers (never pixelated on zoom) -->
+        <svg class="map-connections" id="map-connections" aria-hidden="true"></svg>
         <div class="markers-layer" id="markers-layer"></div>
       </div>
 

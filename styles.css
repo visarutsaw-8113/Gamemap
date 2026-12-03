@@ -476,6 +476,210 @@ code {
   color: var(--gold-100);
 }
 
+.hud-era {
+  font-size: 11.5px;
+  color: var(--gold-200);
+  opacity: 0.88;
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+/* Top-Center Globe Switcher Pill */
+.globe-switcher {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(8, 17, 28, 0.88);
+  border: 1px solid var(--border-gold);
+  border-radius: 99px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: left 0.35s var(--ease-smooth);
+}
+
+.globe-info-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--gold-100);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color 0.2s ease;
+}
+
+.globe-info-btn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-300);
+}
+
+.globe-info-btn:hover {
+  color: #ffffff;
+}
+
+.globe-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border-gold);
+}
+
+.globe-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-300);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.globe-dot.is-active {
+  width: 22px;
+  border-radius: 99px;
+  background: var(--gold-300);
+  box-shadow: 0 0 10px rgba(200, 170, 110, 0.75);
+}
+
+/* Globe Rotation Left & Right Arrows */
+.globe-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(7, 15, 25, 0.78);
+  border: 1px solid var(--border-gold);
+  border-radius: 99px;
+  backdrop-filter: blur(10px);
+  color: var(--gold-200);
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  transition: all 0.32s var(--ease-smooth);
+}
+
+.globe-arrow-left {
+  left: 18px;
+  padding-right: 14px;
+}
+
+.globe-arrow-right {
+  right: 18px;
+  padding-left: 14px;
+}
+
+body.drawer-open .globe-arrow-right {
+  right: calc(var(--drawer-width) + 18px);
+}
+
+.globe-arrow-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1a3048 0%, #091420 100%);
+  border: 1.5px solid var(--gold-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s ease;
+}
+
+.globe-arrow-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.globe-arrow-label {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition: max-width 0.35s var(--ease-smooth), opacity 0.28s ease;
+}
+
+.globe-arrow-right .globe-arrow-label {
+  text-align: right;
+}
+
+.globe-arrow-label small {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.globe-arrow-label strong {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gold-100);
+}
+
+.globe-arrow:hover {
+  background: rgba(12, 24, 38, 0.94);
+  border-color: var(--gold-200);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(200, 170, 110, 0.32), 0 12px 32px rgba(0, 0, 0, 0.78);
+}
+
+.globe-arrow:hover .globe-arrow-icon {
+  box-shadow: 0 0 14px rgba(200, 170, 110, 0.65);
+  transform: scale(1.08);
+}
+
+.globe-arrow:hover .globe-arrow-label {
+  max-width: 180px;
+  opacity: 1;
+}
+
+/* 3D Globe Rotor Wrapper */
+.globe-rotor {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.globe-rotor.spin-out-left {
+  transform: perspective(1400px) translateX(-14%) rotateY(-18deg) scale(0.92);
+  opacity: 0;
+}
+
+.globe-rotor.spin-out-right {
+  transform: perspective(1400px) translateX(14%) rotateY(18deg) scale(0.92);
+  opacity: 0;
+}
+
+.globe-rotor.spin-prep-right {
+  transition: none !important;
+  transform: perspective(1400px) translateX(14%) rotateY(18deg) scale(0.92);
+  opacity: 0;
+}
+
+.globe-rotor.spin-prep-left {
+  transition: none !important;
+  transform: perspective(1400px) translateX(-14%) rotateY(-18deg) scale(0.92);
+  opacity: 0;
+}
+
 /* Coordinate Picker Banner */
 .coord-banner {
   position: absolute;
@@ -517,18 +721,67 @@ code {
   border-radius: 4px;
 }
 
-.coord-exit {
-  padding: 3px 10px;
-  background: rgba(200, 170, 110, 0.16);
-  border: 1px solid var(--gold-400);
+.coord-exit,
+.coord-reset,
+.coord-save {
+  padding: 4px 10px;
   border-radius: 4px;
-  color: var(--gold-100);
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.coord-save {
+  background: linear-gradient(180deg, #d7b878 0%, #a5803d 100%);
+  border: 1px solid #f0e6d2;
+  color: #091420;
+}
+
+.coord-save:hover {
+  filter: brightness(1.1);
+}
+
+.coord-reset {
+  background: rgba(217, 83, 79, 0.16);
+  border: 1px solid rgba(217, 83, 79, 0.5);
+  color: #f7b8b6;
+}
+
+.coord-reset:hover {
+  background: rgba(217, 83, 79, 0.3);
+}
+
+.coord-exit {
+  background: rgba(200, 170, 110, 0.16);
+  border: 1px solid var(--gold-400);
+  color: var(--gold-100);
 }
 
 .coord-exit:hover {
   background: rgba(200, 170, 110, 0.3);
+}
+
+/* Visual cues when Pin Editor Mode is active */
+.map-viewport.is-pin-mode .marker-region,
+.map-viewport.is-pin-mode .marker-sub {
+  cursor: move;
+}
+
+.map-viewport.is-pin-mode .marker-medallion {
+  box-shadow:
+    0 0 0 2px rgba(56, 228, 174, 0.8),
+    0 6px 20px rgba(0, 0, 0, 0.85);
+}
+
+.map-viewport.is-pin-mode .sub-pin-diamond {
+  border-color: #38e4ae;
+  box-shadow: 0 0 10px rgba(56, 228, 174, 0.65);
+}
+
+.marker-dragging {
+  z-index: 40 !important;
+  filter: drop-shadow(0 0 14px rgba(56, 228, 174, 0.95));
 }
 
 /* Map Stage (scaled & translated container) */
@@ -600,48 +853,51 @@ code {
   box-shadow: inset 0 0 110px 30px rgba(1, 8, 16, 0.82);
 }
 
-/* Connections SVG */
+/* Connections SVG (1:1 Screen Space) */
 .map-connections {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 3;
+  z-index: 6;
 }
 
 .connection-line {
-  stroke: rgba(200, 170, 110, 0.45);
-  stroke-width: 0.16;
-  stroke-dasharray: 0.5 0.4;
+  stroke: rgba(200, 170, 110, 0.58);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
   fill: none;
   transition: opacity 0.3s ease;
 }
 
 /* ==========================================================================
-   Map Markers (Regions & Sub-locations)
+   Map Markers (Regions & Sub-locations — Crisp 1:1 Screen Space)
    ========================================================================== */
 .markers-layer {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 8;
   pointer-events: none;
+  overflow: hidden;
 }
 
 /* Region Marker (Circular dark obsidian crest + gold border + Cinzel label) */
 .marker-region {
   position: absolute;
-  transform: translate(-50%, -50%) scale(var(--inv-scale, 1));
+  top: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   background: none;
   border: none;
   cursor: pointer;
   pointer-events: auto;
   padding: 0;
   z-index: 10;
+  will-change: transform;
   transition: filter 0.25s ease;
 }
 
@@ -741,7 +997,8 @@ code {
 /* Sub-location Marker */
 .marker-sub {
   position: absolute;
-  transform: translate(-50%, -50%) scale(var(--inv-scale, 1));
+  top: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -754,7 +1011,8 @@ code {
   z-index: 12;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.28s ease, visibility 0.28s ease;
+  will-change: transform;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .marker-sub.is-visible {
@@ -1477,6 +1735,33 @@ body.drawer-open .map-controls {
 
   .hud-title {
     font-size: 18px;
+  }
+
+  .hud-era {
+    display: none;
+  }
+
+  .globe-switcher {
+    top: auto;
+    bottom: 70px;
+    padding: 5px 11px;
+  }
+
+  .globe-arrow {
+    padding: 7px;
+  }
+
+  .globe-arrow-left {
+    left: 10px;
+  }
+
+  .globe-arrow-right {
+    right: 10px;
+  }
+
+  .globe-arrow-icon {
+    width: 28px;
+    height: 28px;
   }
 
   .lore-drawer {
